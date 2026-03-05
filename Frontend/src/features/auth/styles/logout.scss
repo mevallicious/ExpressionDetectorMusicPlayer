@@ -1,0 +1,9 @@
+.logout-container{
+    position: absolute;
+    right: 3%;
+    top: 2%;
+
+    &:active{
+        scale: 0.95;
+    }
+}

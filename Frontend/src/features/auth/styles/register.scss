@@ -1,0 +1,122 @@
+.register-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Keeps the same immersive dark gradient */
+    background: radial-gradient(circle at center, #2a2a2a 0%, #121212 100%);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    .form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 3rem 2.5rem;
+        background: #181818;
+        border-radius: 12px;
+        min-width: 380px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        border: 1px solid #333;
+
+        h2 {
+            text-align: center;
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #dd4200; /* Orange accent */
+            letter-spacing: -0.5px;
+        }
+        
+        p.subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: -1rem;
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #ccc;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+        }
+
+        input {
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            background: #2a2a2a;
+            color: #fff;
+            border: 1px solid transparent;
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+
+            &::placeholder {
+                color: #777;
+            }
+
+            /* Glowing orange focus state */
+            &:focus {
+                background: #333;
+                border-color: #dd4200;
+                box-shadow: 0 0 0 2px rgba(221, 66, 0, 0.2);
+            }
+        }
+
+        button[type="submit"] {
+            margin-top: 1rem;
+            padding: 0.85rem;
+            border-radius: 24px; /* Pill shape */
+            background: #dd4200;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+
+            &:hover {
+                background: #ff5215;
+                transform: scale(1.02);
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+
+    /* For the "Already have an account? Login" text */
+    .toggle-text {
+        text-align: center;
+        font-size: 0.85rem;
+        color: #aaa;
+        margin-top: 1rem;
+
+        a, span.link {
+            color: #dd4200;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            margin-left: 4px;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+@use './variables' as *;
+
+.playlist-container {
+    width: 100%;
+    max-width: 900px; 
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.playlist-header {
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    
+    h1 { 
+        font-size: 4rem; 
+        font-weight: 900; 
+        margin: 0; 
+        letter-spacing: -2px;
+        color: $white;
+    }
+
+    .playlist-meta {
+        color: $text-dim; 
+        font-size: 0.9rem;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        span:not(:last-child)::after {
+            content: "•";
+            margin-left: 8px;
+        }
+    }
+
+    .playlist-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 12px;
+
+        .play-all-btn {
+            background: $white;
+            color: #000;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+
+            &:hover { opacity: 0.9; }
+        }
+        
+        .action-icon-btn {
+            background: transparent;
+            color: $text-dim;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+
+            &:hover { color: $white; }
+        }
+    }
+}
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.track-item {
+    display: grid;
+    grid-template-columns: 32px 1fr 100px 60px; 
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border-bottom: none;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.04);
+        
+        .track-info .track-title { color: $accent-orange; }
+        .track-like-btn { opacity: 1; }
+    }
+
+    .track-number { 
+        color: $text-dim; 
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .track-play-icon { display: none; }
+    
+    .track-info {
+        display: flex;
+        flex-direction: column;
+
+        .track-title { 
+            font-weight: 500; 
+            color: $white; 
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .track-artist { 
+            font-size: 0.8rem; 
+            color: $text-dim; 
+        }
+    }
+
+    .track-like-btn {
+        background: none;
+        border: none;
+        color: $text-dim;
+        font-size: 1rem;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s, color 0.2s;
+
+        &:hover { color: $white; }
+    }
+
+    .track-duration { 
+        color: $text-dim; 
+        font-size: 0.85rem; 
+        text-align: right;
+    }
+}
+
+.playlist-empty {
+    padding: 60px 0;
+    text-align: center;
+    color: $text-dim;
+    font-size: 0.9rem;
+}
